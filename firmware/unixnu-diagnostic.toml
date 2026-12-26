@@ -1,12 +1,27 @@
 version = 1
-
 [boot]
-timeout = -1
-fallback_timeout = 86400
-default = "fv-config-check"
-
+timeout = 5
+default = "xnu"
+[kits]
+autoload = false
 [[entry]]
-id = "fv-config-check"
-title = "M5 FV config read PASS"
+id = "xnu"
+title = "macOS 27.3 (26C5035r) - Xiaomi Pad 7 Pro (muyu)"
+type = "xnu"
+path = "Payloads/kernel.macho"
+args = "-v -enable_kprintf_spam -uketextconsole debug=0x14a uke-gic=0 armcpu-spi-ipi=1 armcpu-edge=1 smp=1 edge-prime-cpu=7 use_contiguous_hint=0 -no_slto_panic uke-stall-off=1 timebase-hz=24000000 kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-pm=1 offline-legacy-unit-scale=2 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-legacy-phase=4 fb-bgra=1 fb-half=2 vsync=120 ethernet=1 buttons=1 backlight=1 aks=1 aks-sls=3 no-lc=1 cs-lazy=1 pmgr=2 disable-watchdogd=1 native-source-storage=0 native-ufs-root=0 data-persist=0 log=0 sheng-log=0 uke-wifi=0 bluetooth=0 usb=0 touch=0 keyboard=0 adsp=0"
+[[entry]]
+id = "reset"
+title = "Restart"
 type = "action"
-action = "exit"
+action = "reset"
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"
+[[entry]]
+id = "tools"
+title = "Tools"
+type = "action"
+action = "tools"
