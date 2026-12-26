@@ -94,8 +94,11 @@ jobs:
             x86_64) brew_runtime_root=/usr/local/homebrew ;;
             arm64) brew_runtime_root=/opt/homebrew ;;
           esac
-          sudo mkdir -p "$brew_runtime_root/opt"
-          sudo ln -sfn "$(brew --prefix libheif)" "$brew_runtime_root/opt/libheif"
+          if [ "$(uname -m)" = "x86_64" ]; then
+            # Intel runner brew root differs from the path baked into the tool; arm64 is already /opt/homebrew.
+            sudo mkdir -p "$brew_runtime_root/opt"
+            sudo ln -sfn "$(brew --prefix libheif)" "$brew_runtime_root/opt/libheif"
+          fi
           version=3.1.648
           case "$(uname -m)" in
             x86_64)
