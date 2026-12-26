@@ -353,7 +353,8 @@ jobs:
           if config.get("boot", {}).get("default") != "xnu":
               raise SystemExit("FV config default entry is not xnu")
           print("PASS: FV config carries the macOS xnu payload entry")
-          PY          mkdir -p Mu-Silicium/Platforms/Xiaomi/muyuPkg/UniXNUConfig
+          PY
+          mkdir -p Mu-Silicium/Platforms/Xiaomi/muyuPkg/UniXNUConfig
           cp "$config" Mu-Silicium/Platforms/Xiaomi/muyuPkg/UniXNUConfig/unixnu.toml
           git -C Mu-Silicium apply --ignore-space-change --unidiff-zero --check "$fdf_patch"
           git -C Mu-Silicium apply --ignore-space-change --unidiff-zero "$fdf_patch"
